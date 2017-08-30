@@ -47,7 +47,7 @@ somewhere in your home directory:
 Install the development version of dask's distributed scheduler.  We need this
 for MPI deployment.
 
-    pip install git+https://github.com/dask/distributed.git --upgrade
+    pip install git+https://github.com/mrocklin/distributed.git@cli-logic --upgrade
 
 
 Configure Jupyter
