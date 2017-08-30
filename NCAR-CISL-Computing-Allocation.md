@@ -1,4 +1,4 @@
-We have obtained [small University allocation](https://www2.cisl.ucar.edu/user-support/allocations/university-allocations) from CISL for our project. Please use this project number for any relevant work on NCAR / CISL.
+We have obtained [small University allocation](https://www2.cisl.ucar.edu/user-support/allocations/university-allocations) from CISL for our project. Please use this project number for any relevant work on NCAR / CISL platforms.
 
 ## Allocation Information
 
