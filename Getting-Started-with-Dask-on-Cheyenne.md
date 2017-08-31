@@ -167,6 +167,9 @@ client
 import socket
 host = client.run_on_scheduler(socket.gethostname)
 
+import os
+user = os.environ['USER']
+
 def start_jlab(dask_scheduler):
     import subprocess
     proc = subprocess.Popen(['jupyter', 'lab', '--ip', host, '--no-browser'])
@@ -174,12 +177,12 @@ def start_jlab(dask_scheduler):
 
 client.run_on_scheduler(start_jlab)
 
-print("ssh -N -L 8787:%s:8787 -L 8888:%s:8888 cheyenne.ucar.edu" % (host, host))
+print("ssh -N -L 8787:%s:8787 -L 8888:%s:8888 -l %s cheyenne.ucar.edu" % (host, host, user))
 ```
 
 This should print out a statement like the following:
 
-	ssh -N -L 8787:r13i2n1:8787 -L 8888:r13i2n1:8888 cheyenne.ucar.edu
+	ssh -N -L 8787:r13i2n1:8787 -L 8888:r13i2n1:8888 -l mrocklin cheyenne.ucar.edu
 
 You can run this command from your personal computer (not the terminal logged
 into Cheyenne) to set up SSH-tunnels that will allow you to log into web
