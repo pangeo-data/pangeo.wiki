@@ -44,11 +44,6 @@ somewhere in your home directory:
     (pangeo) mrocklin@cheyenne5:~> which python
     /glade/u/home/mrocklin/miniconda3/envs/pangeo/bin/python
 
-Install the development version of dask's distributed scheduler.  We need this
-for MPI deployment.
-
-    pip install git+https://github.com/mrocklin/distributed.git@cli-logic --upgrade
-
 
 Configure Jupyter
 -----------------
@@ -163,12 +158,9 @@ From your same session on the login node, run the following code:
 ```python
 from dask.distributed import Client
 client = Client(scheduler_file='scheduler.json')
-client
+
 import socket
 host = client.run_on_scheduler(socket.gethostname)
-
-import os
-user = os.environ['USER']
 
 def start_jlab(dask_scheduler):
     import subprocess
@@ -177,7 +169,7 @@ def start_jlab(dask_scheduler):
 
 client.run_on_scheduler(start_jlab)
 
-print("ssh -N -L 8787:%s:8787 -L 8888:%s:8888 -l %s cheyenne.ucar.edu" % (host, host, user))
+print("ssh -N -L 8787:%s:8787 -L 8888:%s:8888 cheyenne.ucar.edu" % (host, host))
 ```
 
 This should print out a statement like the following:
