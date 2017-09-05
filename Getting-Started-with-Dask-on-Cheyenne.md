@@ -8,9 +8,9 @@ particular it covers the following:
 5.  Connect to Jupyter and the Dask dashboard from your personal computer
 
 This document assumes that you already have an account on Cheyenne, and are
-comfortable using the command line.
+comfortable using the command line.  There is a [screencast](https://www.youtube.com/watch?v=7i5m78DSr34&feature=youtu.be) of this page.
 
-You should log into Cheyenne now.
+You should log into Cheyenne now.  
 
 Installing a software environment
 ---------------------------------
