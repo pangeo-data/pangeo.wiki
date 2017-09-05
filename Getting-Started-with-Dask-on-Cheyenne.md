@@ -190,9 +190,72 @@ Open a notebook and perform a simple computation
 ------------------------------------------------
 
 From the [Jupyter Lab webpage](http://localhost:8888) you can create and manage
-work in notebooks.
+work in notebooks.  You can download a [basic starter notebook](https://gist.github.com/mrocklin/99e1c9b72eaebe6df5d146ac427261d1#file-cheyenne_xarray_dask_example-ipynb) that loads some data, connects to the cluster, and then does some basic analysis to your home directory using `wget`
 
-TODO: create notebook for them to download and run through.
+    wget https://gist.githubusercontent.com/mrocklin/99e1c9b72eaebe6df5d146ac427261d1/raw/9387d577bffdf690b5527e9835354ee659089e23/cheyenne_xarray_dask_example.ipynb
 
-From the [Dask dashboard](http://localhost:8787) you can track the cluster's
-progress as you do your work.
+From the [Dask dashboard](http://localhost:8787) you can track the cluster's progress as you do your work.
+
+
+Dynamic Deployment
+-------------------
+
+The job scheduler that manages the cluster is not intended for interactive work like what we do with Jupyter notebooks.  When we ask for a modestly large deployment (like five machines) it may wait for hours to find an appropriate time slot to deploy our job.  This can be inconvenient because our human schedules may not match up well with the cluster's job scheduler.
+
+However we seem to be able to get much faster response from the job scheduler if we launch many single-machine jobs.  This allows us to get larger allocations faster (often immediately).
+
+We can do this by making our deployment process a little bit more complex by splitting it into two jobs:
+
+1.  One job that launches a scheduler and a few workers on one machine
+2.  Another job that only launches workers on one machine
+
+Write these two scripts to your home directory:
+
+#### Main script
+
+```
+#!/bin/bash
+#PBS -N dask
+#PBS -q regular
+#PBS -A UCLB0022
+#PBS -l select=1:ncpus=36:mpiprocs=6:ompthreads=6
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -m abe
+
+# Writes ~/scheduler.json file in home directory
+# Connect with
+# >>> from dask.distributed import Client
+# >>> client = Client(scheduler_file='~/scheduler.json')
+
+rm -f scheduler.json
+mpirun --np 6 dask-mpi --nthreads 6 --memory-limit 22e9 --interface ib0 --local-directory /glade/scratch/$USER```
+```
+
+#### Add one worker script
+
+```
+#!/bin/bash
+#PBS -N dask-workers
+#PBS -q regular
+#PBS -A UCLB0022
+#PBS -l select=1:ncpus=36:mpiprocs=6:ompthreads=6
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -m abe
+
+mpirun --np 6 dask-mpi --nthreads 6 --memory-limit 22e9 --interface ib0 --no-scheduler --local-directory /glade/scratch/$USER
+```
+
+And then run the main one once
+
+    qsub main.sh
+
+And the second one a few times
+
+    qsub add-one-worker.sh
+    qsub add-one-worker.sh
+    qsub add-one-worker.sh
+    qsub add-one-worker.sh
+
+You can run this more times during your session to increase your allocation dynamically.  You can also kill these jobs independently to contract your allocation dynamically and save compute time.
