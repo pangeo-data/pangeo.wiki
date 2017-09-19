@@ -229,7 +229,7 @@ Write these two scripts to your home directory:
 # >>> client = Client(scheduler_file='~/scheduler.json')
 
 rm -f scheduler.json
-mpirun --np 6 dask-mpi --nthreads 6 --memory-limit 22e9 --interface ib0 --local-directory /glade/scratch/$USER```
+mpirun --np 6 dask-mpi --nthreads 6 --memory-limit 22e9 --interface ib0 --local-directory /glade/scratch/$USER
 ```
 
 #### Add one worker script
