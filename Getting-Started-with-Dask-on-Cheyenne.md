@@ -95,7 +95,7 @@ Copy and paste the following text into a file, dask.sh:
 ```bash
 #!/bin/bash
 #PBS -N sample
-#PBS -q regular
+#PBS -q economy
 #PBS -A UCLB0022
 #PBS -l select=2:ncpus=72:mpiprocs=6:ompthreads=6
 #PBS -l walltime=01:00:00
@@ -216,7 +216,7 @@ Write these two scripts to your home directory:
 ```
 #!/bin/bash
 #PBS -N dask
-#PBS -q regular
+#PBS -q economy
 #PBS -A UCLB0022
 #PBS -l select=1:ncpus=36:mpiprocs=6:ompthreads=6
 #PBS -l walltime=00:30:00
@@ -237,7 +237,7 @@ mpirun --np 6 dask-mpi --nthreads 6 --memory-limit 22e9 --interface ib0 --local-
 ```
 #!/bin/bash
 #PBS -N dask-workers
-#PBS -q regular
+#PBS -q economy
 #PBS -A UCLB0022
 #PBS -l select=1:ncpus=36:mpiprocs=6:ompthreads=6
 #PBS -l walltime=00:30:00
