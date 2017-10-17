@@ -44,3 +44,7 @@ Then I navigated locally to the persistent disk
 cd /mnt/disks/gfdl-cm-2-6
 ```
 And started copying some data
+```
+igetwild /iplant/home/shared/iclimate/control .ocean.nc e &
+```
+
