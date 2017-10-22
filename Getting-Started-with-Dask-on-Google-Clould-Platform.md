@@ -29,7 +29,10 @@ python setup.py install
 Launch the dask-kubernetes cluster
 ----------------------------------
 
-choose a name for your cluster (e.g. pangeo)
+First make sure that the [enable the containers API](https://cloud.google.com/container-engine/docs/quickstart)
+on the project. This should already be done for pangeo.
+
+Choose a name for your cluster (e.g. pangeo)
 
 ```NAME=pangeo```
 
