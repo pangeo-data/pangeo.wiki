@@ -28,7 +28,7 @@ At some point in the future we will want to release these resources.  You can na
 
 Once you see a green check mark next to your cluster you can proceed.
 
-we now need to connect to the cluster with a machine that has the  Kubernetes control program,`kubectl`.  You can either install `kubectl` on your own machine, for which many instructions are available on the web, or you can use the cloud shell.  
+We now need to connect to the cluster with a machine that has the  Kubernetes control program,`kubectl`.  You can either install `kubectl` on your own machine, for which many instructions are available on the web, or you can use the cloud shell.  
 
 In either case, click on your cluster to go to its page, then click the "Connect" option in the top-center.  Either connect using the cloud shell (simplest) or by using `gcloud` to pull the kubernetes connection credentials to your local machine.  In either case you will be prompted to run something like the following gcloud command to get credentials:
 
@@ -173,6 +173,46 @@ Update your deployment to use this configuration file.  Note that *you will not 
     helm upgrade bald-eel dask/dask -f config.yaml
 
 This will update those containers that need to be updated.  It may take a minute or so.
+
+As a reminder, you can list the names of deployments you have using `helm list`
+
+## Check status and logs
+
+For standard issues you should be able to see worker status and logs using the Dask dashboard (in particular see the worker links from the `info/` page).  However if your workers aren't starting you can check on the status of pods and their logs with the following commands
+
+```
+kubectl get pods
+kubectl logs <PODNAME>
+```
+
+```
+mrocklin@pangeo-181919:~$ kubectl get pods
+NAME                                  READY     STATUS    RESTARTS   AGE
+bald-eel-jupyter-3805078281-n1qk2     1/1       Running   0          18m
+bald-eel-scheduler-3074430035-cn1dt   1/1       Running   0          58m
+bald-eel-worker-1931881914-1q09p      1/1       Running   0          18m
+bald-eel-worker-1931881914-856mm      1/1       Running   0          18m
+bald-eel-worker-1931881914-9lgzb      1/1       Running   0          18m
+bald-eel-worker-1931881914-bdn2c      1/1       Running   0          16m
+bald-eel-worker-1931881914-jq70m      1/1       Running   0          17m
+bald-eel-worker-1931881914-qsgj7      1/1       Running   0          18m
+bald-eel-worker-1931881914-s2phd      1/1       Running   0          17m
+bald-eel-worker-1931881914-srmmg      1/1       Running   0          17m
+
+mrocklin@pangeo-181919:~$ kubectl logs bald-eel-worker-1931881914-856mm
+EXTRA_CONDA_PACKAGES environment variable found.  Installing.
+Fetching package metadata ...........
+Solving package specifications: .
+Package plan for installation in environment /opt/conda/envs/dask:
+The following NEW packages will be INSTALLED:
+    fasteners: 0.14.1-py36_2 conda-forge
+    monotonic: 1.3-py36_0    conda-forge
+    zarr:      2.1.4-py36_0  conda-forge
+Proceed ([y]/n)?
+monotonic-1.3- 100% |###############################| Time: 0:00:00  11.16 MB/s
+fasteners-0.14 100% |###############################| Time: 0:00:00 576.56 kB/s
+...
+```
 
 ## Delete Helm deployment
 
